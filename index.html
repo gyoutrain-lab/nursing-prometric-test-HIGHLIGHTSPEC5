@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurse Specialist Mastery Exam: Days 5, 6, and 7</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f7f6; }
+        .header { background-color: #2c3e50; color: white; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 30px; }
+        .progress-container { width: 100%; background-color: #ddd; border-radius: 10px; margin-bottom: 20px; }
+        .progress-bar { height: 20px; background-color: #27ae60; width: 0%; border-radius: 10px; transition: width 0.3s; }
+        #name-screen { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .question-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: none; }
+        .question-card.active { display: block; }
+        .option { display: block; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+        .option:hover { background-color: #ecf0f1; }
+        .option.selected { background-color: #3498db; color: white; border-color: #2980b9; }
+        .btn-nav { background-color: #2c3e50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 20px; }
+        .btn-nav:disabled { background-color: #95a5a6; }
+        #results-screen { display: none; background: white; padding: 30px; border-radius: 8px; text-align: center; }
+        .rationale { display: none; margin-top: 15px; padding: 15px; background-color: #e8f6f3; border-left: 5px solid #1abc9c; font-size: 0.9em; text-align: left; }
+        .input-group { margin: 20px 0; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .input-group input { padding: 10px; width: 60%; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Nurse Specialist Mastery Exam</h1>
+    <p>Comprehensive Synthesis: Days 5, 6, and 7</p>
+</div>
+
+<div id="name-screen">
+    <h2>Welcome to Test Mastery</h2>
+    <div class="input-group">
+        <label for="examinee-name">Enter Your Name:</label>
+        <input type="text" id="examinee-name" placeholder="John Doe">
+    </div>
+    <button class="btn-nav" onclick="startQuiz()">Start Exam</button>
+</div>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progress-bar"></div>
+</div>
+
+<div id="quiz-container">
+    </div>
+
+<div id="results-screen">
+    <h2>Exam Complete</h2>
+    <p><strong>Examinee:</strong> <span id="display-name"></span></p>
+    <p id="score-text"></p>
+    <p id="percentage-text"></p>
+    <button class="btn-nav" onclick="location.reload()">Restart Exam</button>
+</div>
+
+<script>
+    const questions = [
+        // --- DAY 5: Gastrointestinal, Endocrine, & Multi-System Mastery ---
+        {
+            q: "[Day 5] A patient is admitted with Acute Pancreatitis. The specialist notes the presence of a bluish discoloration around the umbilicus. How should this be documented, and what does it indicate?",
+            options: [
+                "A. Grey Turner’s Sign; indicates acute cholecystitis.",
+                "B. Cullen’s Sign; indicates intra-abdominal or retroperitoneal hemorrhage.",
+                "C. Kehr’s Sign; indicates splenic rupture.",
+                "D. Murphy’s Sign; indicates a perforated gastric ulcer."
+            ],
+            correct: 1,
+            rationale: "Cullen's sign is superficial edema and bruising around the navel, signaling severe necrotizing pancreatitis with internal bleeding."
+        },
+        {
+            q: "[Day 5] A patient in Diabetic Ketoacidosis (DKA) has a blood glucose of 350 mg/dL and a pH of 7.20. The specialist is titrating an insulin drip. When the glucose drops to 200 mg/dL, what is the priority action?",
+            options: [
+                "A. Stop the insulin drip immediately to prevent hypoglycemia.",
+                "B. Switch the IV fluids to a dextrose-containing solution (e.g., D5 1/2 NS) while continuing insulin.",
+                "C. Increase the insulin infusion rate to resolve the acidosis faster.",
+                "D. Administer IV Sodium Bicarbonate."
+            ],
+            correct: 1,
+            rationale: "Keep the insulin running until the acidosis (anion gap) resolves. Adding dextrose allows continued insulin administration without bottoming out the glucose."
+        },
+        {
+            q: "[Day 5] The specialist is assessing a patient with Thyroid Storm. Which triad of symptoms is most characteristic of this life-threatening endocrine emergency?",
+            options: [
+                "A. Bradycardia, hypothermia, and constipation.",
+                "B. Severe hyperthermia, tachycardia, and agitation/delirium.",
+                "C. Hypotension, hypoglycemia, and hyperkalemia.",
+                "D. Hypertension, moon face, and buffalo hump."
+            ],
+            correct: 1,
+            rationale: "Thyroid storm is an extreme hypermetabolic state characterized by severe fever and extreme tachycardia."
+        },
+        {
+            q: "[Day 5] A trauma patient arrives with a 'distended abdomen' and Kehr’s Sign (referred pain to the left shoulder). Which organ injury does the specialist suspect?",
+            options: [
+                "A. Liver laceration.",
+                "B. Splenic rupture.",
+                "C. Ruptured appendix.",
+                "D. Diaphragmatic hernia."
+            ],
+            correct: 1,
+            rationale: "Kehr's sign is caused by blood in the peritoneal cavity irritating the phrenic nerve, interpreted by the brain as shoulder pain."
+        },
+        {
+            q: "[Day 5] A patient with an acute GI Bleed is receiving a massive blood transfusion. The specialist notes the patient's ionized calcium level is dropping. What is the most likely cause?",
+            options: [
+                "A. The blood is being infused too slowly.",
+                "B. Citrate in the stored blood is binding to the patient's calcium.",
+                "C. The patient is developing metabolic alkalosis.",
+                "D. Iron overload from the transfusion is inhibiting the parathyroid gland."
+            ],
+            correct: 1,
+            rationale: "Blood products are preserved with citrate. During massive transfusions, the liver cannot clear the citrate fast enough, reducing ionized calcium."
+        },
+        {
+            q: "[Day 5] A patient with end-stage liver failure presents with Hepatic Encephalopathy. The specialist administers Lactulose. What is the primary therapeutic goal of this medication in this context?",
+            options: [
+                "A. To stimulate the production of clotting factors in the liver.",
+                "B. To acidify the colon and convert ammonia into ammonium for excretion.",
+                "C. To increase the absorption of fat-soluble vitamins.",
+                "D. To reduce portal vein hypertension through osmotic diuresis."
+            ],
+            correct: 1,
+            rationale: "Lactulose creates an acidic environment in the gut that traps ammonia as ammonium, which is not absorbed and is excreted."
+        },
+        {
+            q: "[Day 5] A patient is admitted to the ICU with suspected Acute Adrenal Crisis (Addisonian Crisis). Which set of laboratory findings should the nurse specialist anticipate?",
+            options: [
+                "A. Hypernatremia, hypokalemia, and hyperglycemia.",
+                "B. Hyponatremia, hyperkalemia, and hypoglycemia.",
+                "C. Hypercalcemia, hypophosphatemia, and leukopenia.",
+                "D. Normal electrolytes with a significantly elevated serum cortisol."
+            ],
+            correct: 1,
+            rationale: "Lack of aldosterone leads to sodium loss (hyponatremia) and potassium retention (hyperkalemia), while low cortisol causes hypoglycemia."
+        },
+        {
+            q: "[Day 5] A 75kg patient arrived in the Emergency Department with Partial-thickness burns to the entire right arm and the anterior trunk. Using the Parkland Formula (4 mL × kg × %TBSA), what is the total fluid resuscitation volume for the first 24 hours?",
+            options: [
+                "A. 5,400 mL.",
+                "B. 8,100 mL.",
+                "C. 10,800 mL.",
+                "D. 13,500 mL."
+            ],
+            correct: 1,
+            rationale: "Calculation: 4 mL × 75 kg × 27% TBSA = 8,100 mL total in 24 hours."
+        },
+        {
+            q: "[Day 5] A patient with a history of chronic alcohol use is admitted with Esophageal Varices and is bleeding profusely. While the specialist prepares for an endoscopy, which medication is prioritized to reduce portal venous pressure?",
+            options: [
+                "A. Octreotide (Sandostatin) infusion.",
+                "B. High-dose Vitamin K injection.",
+                "C. IV Pantoprazole bolus.",
+                "D. Oral Spironolactone."
+            ],
+            correct: 0,
+            rationale: "Octreotide is a somatostatin analogue that decreases splanchnic blood flow, effectively reducing portal pressure."
+        },
+        {
+            q: "[Day 5] During the Secondary Survey of a multi-system trauma patient, the specialist notes 'Ecchymosis over the mastoid process' (Battle’s Sign). This finding is most suggestive of which injury?",
+            options: [
+                "A. A mandibular fracture.",
+                "B. A basilar skull fracture.",
+                "C. A cervical spine injury at C2.",
+                "D. An epidural hematoma."
+            ],
+            correct: 1,
+            rationale: "Battle's sign (bruising behind the ear) is a classic indicator of a skull base fracture."
+        },
+        {
+            q: "[Day 5] A patient is admitted with a Hyperglycemic Hyperosmolar State (HHS). Which clinical feature helps the nurse specialist differentiate HHS from Diabetic Ketoacidosis (DKA)?",
+            options: [
+                "A. A blood glucose level consistently above 600 mg/dL with an absence of significant ketosis.",
+                "B. The presence of Kussmaul respirations and a fruity breath odor.",
+                "C. A rapid onset of symptoms over 12 to 24 hours.",
+                "D. A significant anion gap and metabolic acidosis."
+            ],
+            correct: 0,
+            rationale: "HHS features extreme hyperglycemia and dehydration but sufficient remaining insulin to prevent significant ketosis."
+        },
+        {
+            q: "[Day 5] A trauma patient has received 15 liters of fluid and blood products during resuscitation. The specialist measures an Intra-abdominal Pressure (IAP) of 24 mmHg and notes decreased urine output and high ventilator pressures. What is the priority intervention for this Abdominal Compartment Syndrome?",
+            options: [
+                "A. Increase the PEEP on the ventilator to improve oxygenation.",
+                "B. Administer a potent loop diuretic to reduce fluid volume.",
+                "C. Prepare the patient for an immediate surgical decompression (open abdomen).",
+                "D. Place the patient in a prone position to improve V/Q matching."
+            ],
+            correct: 2,
+            rationale: "An IAP > 20 mmHg with organ dysfunction constitutes Abdominal Compartment Syndrome, necessitating emergency surgical intervention."
+        },
+        {
+            q: "[Day 5] A patient with Diabetes Insipidus (DI) is receiving Desmopressin (DDAVP). Which laboratory value indicates to the specialist that the medication is reaching its therapeutic goal?",
+            options: [
+                "A. An increase in serum sodium to 155 mEq/L.",
+                "B. A decrease in urine specific gravity to 1.001.",
+                "C. An increase in urine osmolality and a decrease in urine output.",
+                "D. A decrease in serum osmolality to 250 mOsm/kg."
+            ],
+            correct: 2,
+            rationale: "Desmopressin acts as synthetic ADH to help kidneys reabsorb water, concentrating the urine and reducing output."
+        },
+        {
+            q: "[Day 5] During the assessment of a patient with an Acute Small Bowel Obstruction, the specialist hears high-pitched, tinkling bowel sounds followed by silence. What does the silence most likely indicate?",
+            options: [
+                "A. The obstruction has resolved spontaneously.",
+                "B. The bowel has likely perforated or become ischemic (ileus).",
+                "C. The patient is experiencing a normal post-prandial phase.",
+                "D. The patient has developed a lower GI bleed."
+            ],
+            correct: 1,
+            rationale: "Silence after high-pitched sounds suggests the bowel has lost blood supply or given up due to prolonged obstruction."
+        },
+        {
+            q: "[Day 5] A patient is being evaluated for Disseminated Intravascular Coagulation (DIC) following septic shock. Which laboratory result is the most specific indicator of excessive clot breakdown (fibrinolysis)?",
+            options: [
+                "A. Elevated D-dimer levels.",
+                "B. Decreased Prothrombin Time (PT).",
+                "C. Elevated Fibrinogen levels.",
+                "D. Increased platelet count."
+            ],
+            correct: 0,
+            rationale: "D-dimer measures cross-linked fibrin fragments, which become elevated during the massive clotting and lysis cycles of DIC."
+        },
+        {
+            q: "[Day 5] A patient with a history of long-term corticosteroid use is admitted for emergency surgery. The specialist knows that if the patient does not receive a 'stress dose' of steroids, they are at high risk for which complication?",
+            options: [
+                "A. Myxedema Coma.",
+                "B. Acute Adrenal Crisis (Addisonian Crisis).",
+                "C. Syndrome of Inappropriate Antidiuretic Hormone (SIADH).",
+                "D. Cushing’s Syndrome."
+            ],
+            correct: 1,
+            rationale: "Long-term steroids suppress the HPA axis; without a stress dose during surgery, patients are at risk for vascular collapse and adrenal crisis."
+        },
+        {
+            q: "[Day 5] A patient with Severe Acute Pancreatitis develops perioral tingling and a positive Trousseau’s sign (carpal spasm with BP cuff inflation). Which electrolyte replacement should the specialist prioritize?",
+            options: [
+                "A. Potassium Chloride.",
+                "B. Magnesium Sulfate.",
+                "C. Calcium Gluconate.",
+                "D. Sodium Bicarbonate."
+            ],
+            correct: 2,
+            rationale: "Released fatty acids bind to calcium, precipitating rapid drops in serum calcium (saponification)."
+        },
+        {
+            q: "[Day 5] A specialist is assessing a patient with suspected Mesenteric Ischemia. Which clinical 'hallmark' finding is most characteristic of this surgical emergency?",
+            options: [
+                "A. Pain that is completely relieved by lying in the fetal position.",
+                "B. Severe abdominal pain that is out of proportion to the physical exam findings.",
+                "C. The presence of a palpable, pulsating abdominal mass.",
+                "D. Hyperactive, rushing bowel sounds in all four quadrants."
+            ],
+            correct: 1,
+            rationale: "Vascular occlusion and ischemia in the mesentery produce excruciating visceral pain even when the abdomen remains soft."
+        },
+        {
+            q: "[Day 5] A patient is admitted with Pheochromocytoma. While awaiting surgery, the nurse specialist must strictly avoid which action during the physical assessment?",
+            options: [
+                "A. Checking the patient’s orthostatic blood pressure.",
+                "B. Auscultating for a renal artery bruit.",
+                "C. Palpating the abdomen or the adrenal mass.",
+                "D. Assessing the patient's deep tendon reflexes."
+            ],
+            correct: 2,
+            rationale: "Palpation can trigger a massive release of catecholamines, causing a hypertensive crisis."
+        },
+        {
+            q: "[Day 5] A patient with Syndrome of Inappropriate Antidiuretic Hormone (SIADH) has a serum sodium of 118 mEq/L and is experiencing seizures. What is the specialist’s priority intravenous intervention?",
+            options: [
+                "A. 0.45% Normal Saline (Hypotonic).",
+                "B. 3% Hypertonic Saline.",
+                "C. 5% Dextrose in Water (D5W).",
+                "D. Lactated Ringer’s solution."
+            ],
+            correct: 1,
+            rationale: "Hypertonic saline slowly restores sodium levels and limits cerebral edema to halt seizures."
+        },
+
+        // --- DAY 6: Legal, Ethical, and Toxicology Mastery ---
+        {
+            q: "[Day 6] A patient in the ICU is declared brain dead. The family is divided on whether to continue mechanical ventilation. The nurse specialist organizes an ethics committee meeting based on which ethical principle regarding the patient's previously stated wishes?",
+            options: [
+                "A. Beneficence",
+                "B. Autonomy",
+                "C. Veracity",
+                "D. Fidelity"
+            ],
+            correct: 1,
+            rationale: "Autonomy respects the patient's right to make their own healthcare decisions as previously indicated."
+        },
+        {
+            q: "[Day 6] A patient presents with an overdose of Acetaminophen (Tylenol) that occurred 4 hours ago. Which medication should the specialist anticipate administering as the specific antidote?",
+            options: [
+                "A. Naloxone",
+                "B. Flumazenil",
+                "C. N-acetylcysteine (Mucomyst)",
+                "D. Atropine sulfate"
+            ],
+            correct: 2,
+            rationale: "N-acetylcysteine prevents hepatotoxicity by restoring glutathione reserves if given early after APAP ingestion."
+        },
+        {
+            q: "[Day 6] Which legal document allows a patient to appoint a specific person to make healthcare decisions on their behalf if they become incapacitated?",
+            options: [
+                "A. A Living Will",
+                "B. A Durable Power of Attorney for Healthcare",
+                "C. A DNR (Do Not Resuscitate) Order",
+                "D. Informed Consent"
+            ],
+            correct: 1,
+            rationale: "A Durable Power of Attorney for Healthcare designates a surrogate decision-maker."
+        },
+        {
+            q: "[Day 6] A patient with a history of alcohol use disorder is experiencing tremors, agitation, and hallucinations 48 hours after their last drink. Which medication class should the specialist anticipate administering?",
+            options: [
+                "A. Beta-blockers",
+                "B. Benzodiazepines",
+                "C. Antipsychotics",
+                "D. Opioids"
+            ],
+            correct: 1,
+            rationale: "Benzodiazepines are the standard protocol to prevent alcohol withdrawal seizures and delirium."
+        },
+        {
+            q: "[Day 6] A 16-year-old unaccompanied minor presents with a life-threatening injury after a motor vehicle accident. The parents cannot be reached. What should the specialist do?",
+            options: [
+                "A. Wait to provide treatment until parental consent is obtained.",
+                "B. Provide emergency life-saving care based on implied consent.",
+                "C. Ask law enforcement to give legal permission.",
+                "D. Discharge the minor to a safe location."
+            ],
+            correct: 1,
+            rationale: "In emergencies with minors, implied consent allows emergency life-saving treatment without explicit consent."
+        },
+        {
+            q: "[Day 6] A nurse specialist assesses a patient with a suspected narcotic overdose. The patient's respiratory rate is 6 breaths per minute, and pupils are pinpoint. Which medication should the specialist anticipate?",
+            options: [
+                "A. Flumazenil",
+                "B. Naloxone (Narcan)",
+                "C. Epinephrine",
+                "D. Protamine sulfate"
+            ],
+            correct: 1,
+            rationale: "Naloxone reverses the respiratory-depressant effects of opioids."
+        },
+        {
+            q: "[Day 6] A specialist is teaching a patient about a new prescription. The patient states, 'I don't want to take this medication because it's against my religion.' The specialist respects this choice. Which ethical principle is being upheld?",
+            options: [
+                "A. Non-maleficence",
+                "B. Justice",
+                "C. Autonomy",
+                "D. Fidelity"
+            ],
+            correct: 2,
+            rationale: "Respecting the patient's personal, cultural, or religious choices affirms their autonomy."
+        },
+        {
+            q: "[Day 6] A patient with severe carbon monoxide (CO) poisoning is admitted. What is the priority intervention to increase the elimination of CO from the blood?",
+            options: [
+                "A. Administration of 100% oxygen via non-rebreather mask",
+                "B. Hyperventilation on mechanical ventilation",
+                "C. Administration of Sodium Bicarbonate",
+                "D. Administering an IV diuretic"
+            ],
+            correct: 0,
+            rationale: "100% high-flow oxygen shortens the half-life of carboxyhemoglobin."
+        },
+        {
+            q: "[Day 6] A patient with an overdose of benzodiazepines is brought to the ICU. Which specific antagonist should the specialist anticipate administering?",
+            options: [
+                "A. Naloxone",
+                "B. Flumazenil",
+                "C. Dimercaprol",
+                "D. Atropine"
+            ],
+            correct: 1,
+            rationale: "Flumazenil is a competitive antagonist of the GABA/benzodiazepine receptor complex."
+        },
+        {
+            q: "[Day 6] A patient is scheduled for an elective surgery. The nurse specialist ensures the patient has signed the consent form. Who is legally responsible for explaining the risks and benefits of the surgery?",
+            options: [
+                "A. The registered nurse",
+                "B. The admitting clerk",
+                "C. The physician/surgeon",
+                "D. The ethics committee"
+            ],
+            correct: 2,
+            rationale: "The provider/surgeon performing the procedure is legally responsible for disclosure of information during informed consent."
+        },
+        {
+            q: "[Day 6] A patient in the ICU develops ethylene glycol (antifreeze) toxicity. Which medication acts as the specific antidote by blocking alcohol dehydrogenase?",
+            options: [
+                "A. Fomepizole (Antizol)",
+                "B. Deferoxamine",
+                "C. Methylene blue",
+                "D. Pyridoxine"
+            ],
+            correct: 0,
+            rationale: "Fomepizole blocks alcohol dehydrogenase, preventing the formation of toxic metabolites."
+        },
+        {
+            q: "[Day 6] A patient with severe organophosphate poisoning presents with bradycardia, excessive salivation, and pinpoint pupils. What is the priority antidote?",
+            options: [
+                "A. Physostigmine",
+                "B. Atropine sulfate",
+                "C. Calcium gluconate",
+                "D. Vitamin K"
+            ],
+            correct: 1,
+            rationale: "Atropine blocks the muscarinic effects of acetylcholine excess."
+        },
+        {
+            q: "[Day 6] A patient in the ICU is being treated for a tricyclic antidepressant (TCA) overdose. The ECG shows a widened QRS complex. What treatment should the nurse specialist anticipate?",
+            options: [
+                "A. Potassium chloride",
+                "B. Sodium bicarbonate",
+                "C. Nitroglycerin",
+                "D. Adenosine"
+            ],
+            correct: 1,
+            rationale: "Sodium bicarbonate alkalinizes the blood, narrowing the QRS interval and decreasing TCA cardiotoxicity."
+        },
+        {
+            q: "[Day 6] A patient who has been declared competent states they no longer want life-saving dialysis and wish to go home. What is the specialist's best response?",
+            options: [
+                "A. Delay discharge and contact the family to persuade the patient.",
+                "B. Respect the patient's choice and initiate discharge planning.",
+                "C. Request a psychiatric hold.",
+                "D. Administer a sedative to calm the patient."
+            ],
+            correct: 1,
+            rationale: "Competent patients have the legal right to refuse treatment even if it results in death."
+        },
+        {
+            q: "[Day 6] Which finding is a clinical sign of acute toxicity associated with Digoxin (Lanoxin) therapy?",
+            options: [
+                "A. Yellow-green visual halos and nausea",
+                "B. Tinnitus and high-frequency hearing loss",
+                "C. Severe peripheral edema",
+                "D. Flushed, warm skin"
+            ],
+            correct: 0,
+            rationale: "Visual disturbances, particularly yellow-green halos, are classic signs of digoxin toxicity."
+        },
+        {
+            q: "[Day 6] A patient has overdosed on aspirin. Which mixed acid-base disorder does the specialist look for in this scenario?",
+            options: [
+                "A. Respiratory acidosis and metabolic alkalosis",
+                "B. Respiratory alkalosis and metabolic acidosis",
+                "C. Pure respiratory acidosis",
+                "D. Pure metabolic alkalosis"
+            ],
+            correct: 1,
+            rationale: "Aspirin stimulates the respiratory center (causing alkalosis), but later interferes with cellular metabolism, leading to organic acids (metabolic acidosis)."
+        },
+        {
+            q: "[Day 6] A specialist is caring for a brain-dead organ donor. What is the priority intervention during the maintenance phase?",
+            options: [
+                "A. Maintain blood pressure and oxygenation.",
+                "B. Administer high-dose mannitol to reduce brain swelling.",
+                "C. Discontinue all vasoactive medications.",
+                "D. Allow body temperature to drift to 30°C."
+            ],
+            correct: 0,
+            rationale: "The specialist's role shifts to preserving the organs by maintaining perfusion and oxygenation."
+        },
+        {
+            q: "[Day 6] A patient presents with acute cyanide toxicity induced by Nitroprusside. Which antidote is preferred for binding cyanide into a non-toxic compound?",
+            options: [
+                "A. Dimercaprol",
+                "B. Hydroxocobalamin (Cyanokit)",
+                "C. Pralidoxime",
+                "D. Naloxone"
+            ],
+            correct: 1,
+            rationale: "Hydroxocobalamin binds cyanide to form cyanocobalamin, which is excreted by the kidneys."
+        },
+        {
+            q: "[Day 6] A specialist observes that a colleague is consistently documenting care before it is completed. What should the specialist do?",
+            options: [
+                "A. Ignore it as it saves time during the shift.",
+                "B. Report it to the nurse manager according to safety and policy standards.",
+                "C. Document the colleague's actions on the breakroom whiteboard.",
+                "D. Do nothing unless a patient is injured."
+            ],
+            correct: 1,
+            rationale: "Specialists use clinical and policy expertise to advocate for a culture of safety and prevent poor practice."
+        },
+        {
+            q: "[Day 6] A patient with a potassium level of 2.8 mEq/L is receiving Digoxin. The specialist knows that this combination increases the risk of digoxin toxicity. What is the physiological mechanism?",
+            options: [
+                "A. Potassium and Digoxin have opposing effects on the cardiac conduction system.",
+                "B. Low potassium allows more digoxin to bind to the Na+/K+ ATPase pump.",
+                "C. Digoxin decreases the excretion of potassium by the kidneys.",
+                "D. Low potassium inhibits the absorption of digoxin."
+            ],
+            correct: 1,
+            rationale: "Digoxin and potassium compete for the same binding sites. Low potassium lets more digoxin bind, amplifying toxicity."
+        },
+
+        // --- DAY 7: High-Yield Mixed Specialty Simulation ---
+        {
+            q: "[Day 7] A patient with a Large Anterior Wall MI suddenly develops a loud, holosystolic murmur at the left sternal border, accompanied by signs of cardiogenic shock. The specialist suspects:",
+            options: [
+                "A. Acute Mitral Valve Regurgitation",
+                "B. Ventricular Septal Rupture (VSR)",
+                "C. Cardiac Tamponade",
+                "D. Dressler’s Syndrome"
+            ],
+            correct: 1,
+            rationale: "A VSR is a mechanical complication after an anterior MI, characterized by a sudden, loud holosystolic murmur."
+        },
+        {
+            q: "[Day 7] A patient with Severe COPD is on a ventilator. The specialist notes that the 'Expiratory' flow line on the ventilator screen does not return to the baseline before the next breath begins. This is an indicator of:",
+            options: [
+                "A. Patient-Ventilator Dyssyncrony",
+                "B. Auto-PEEP (Intrinsic PEEP)",
+                "C. A leak in the endotracheal tube cuff",
+                "D. Improving lung compliance"
+            ],
+            correct: 1,
+            rationale: "Failure of the expiratory flow tracing to return to zero indicates that gas remains trapped in the alveoli (auto-PEEP)."
+        },
+        {
+            q: "[Day 7] During the administration of IV Phenytoin (Dilantin) for status epilepticus, which nursing intervention is a specialist-level priority?",
+            options: [
+                "A. Administering the drug via a small-gauge peripheral vein in the hand",
+                "B. Mixing the medication only with 5% Dextrose (D5W)",
+                "C. Monitoring the EKG for bradycardia and heart blocks during infusion",
+                "D. Keeping the patient in a prone position to prevent aspiration"
+            ],
+            correct: 2,
+            rationale: "Phenytoin can cause cardiac dysrhythmias and hypotension during infusion, requiring EKG monitoring."
+        },
+        {
+            q: "[Day 7] A patient with Chronic Kidney Disease (CKD) has a potassium level of 7.2 mEq/L with peaked T-waves. Which medication should the specialist anticipate administering to drive potassium into the cells?",
+            options: [
+                "A. Calcium chloride",
+                "B. Regular insulin and dextrose",
+                "C. Sodium polystyrene sulfonate (Kayexalate)",
+                "D. Furosemide (Lasix)"
+            ],
+            correct: 1,
+            rationale: "Insulin drives potassium intracellularly; dextrose is added to prevent hypoglycemia."
+        },
+        {
+            q: "[Day 7] A patient with Myasthenia Gravis is receiving Pyridostigmine. The specialist notes the sudden onset of muscle weakness, increased salivation, and fasciculations. What complication does this suggest?",
+            options: [
+                "A. Myasthenic Crisis",
+                "B. Cholinergic Crisis",
+                "C. Lambert-Eaton Syndrome",
+                "D. Multiple Sclerosis exacerbation"
+            ],
+            correct: 1,
+            rationale: "Excessive acetylcholinesterase inhibitor dosage causes a cholinergic crisis characterized by SLUDGE symptoms."
+        },
+        {
+            q: "[Day 7] A patient with a suspected pulmonary embolism develops severe dyspnea and hypotension. What is the gold-standard diagnostic tool to confirm the diagnosis?",
+            options: [
+                "A. Bedside chest X-ray",
+                "B. Ventilation-Perfusion (V/Q) scan",
+                "C. Computed Tomography Pulmonary Angiogram (CTPA)",
+                "D. Echocardiogram"
+            ],
+            correct: 2,
+            rationale: "CTPA allows direct visualization of filling defects within the pulmonary arteries."
+        },
+        {
+            q: "[Day 7] The specialist assesses a patient with Diabetic Ketoacidosis (DKA) and finds the serum bicarbonate is 10 mEq/L, and pH is 7.25. How is this classified?",
+            options: [
+                "A. Fully compensated respiratory acidosis",
+                "B. Uncompensated metabolic acidosis",
+                "C. Combined metabolic and respiratory alkalosis",
+                "D. Normal finding"
+            ],
+            correct: 1,
+            rationale: "Low pH and low bicarbonate indicate uncompensated metabolic acidosis."
+        },
+        {
+            q: "[Day 7] A patient in the ICU has a Swan-Ganz (PA) catheter. Which vessel or chamber does the Pulmonary Artery Wedge Pressure (PAOP/PCWP) reflect when the balloon is inflated?",
+            options: [
+                "A. The right atrium",
+                "B. The pulmonary artery",
+                "C. The left atrium",
+                "D. The right ventricle"
+            ],
+            correct: 2,
+            rationale: "Inflation isolates pressure from the left side of the heart, reflecting left atrial pressure."
+        },
+        {
+            q: "[Day 7] A patient who suffered a stroke is a candidate for tPA. What is the maximum time window from 'last known well' to administer the medication?",
+            options: [
+                "A. 1 hour",
+                "B. 3 hours",
+                "C. 6 hours",
+                "D. 12 hours"
+            ],
+            correct: 1,
+            rationale: "The standard therapeutic window for IV tPA in acute ischemic stroke is 3 hours."
+        },
+        {
+            q: "[Day 7] A patient with an ileostomy has been complaining of feeling tired and having muscle weakness. The serum potassium level is 3.1 mEq/L. Which fluid or electrolyte abnormality does the specialist anticipate?",
+            options: [
+                "A. Metabolic acidosis from loss of bicarbonate",
+                "B. Metabolic alkalosis from loss of acid",
+                "C. Respiratory alkalosis from hyperventilation",
+                "D. Hyperkalemia from impaired renal function"
+            ],
+            correct: 0,
+            rationale: "Ileostomies excrete large amounts of sodium, water, and bicarbonate, causing metabolic acidosis and hypokalemia."
+        },
+        {
+            q: "[Day 7] A patient with a subarachnoid hemorrhage is at high risk for vasospasm. Which medication is given to prevent secondary cerebral ischemia?",
+            options: [
+                "A. Nimodipine",
+                "B. Atropine",
+                "C. Heparin",
+                "D. Furosemide"
+            ],
+            correct: 0,
+            rationale: "Nimodipine is a calcium channel antagonist used to prevent and treat vasospasm in SAH."
+        },
+        {
+            q: "[Day 7] A patient with a TBI has an ICP of 20 mmHg and a MAP of 80 mmHg. What is the Cerebral Perfusion Pressure (CPP)?",
+            options: [
+                "A. 20 mmHg",
+                "B. 60 mmHg",
+                "C. 80 mmHg",
+                "D. 100 mmHg"
+            ],
+            correct: 1,
+            rationale: "Calculation: CPP = MAP - ICP (80 - 20 = 60 mmHg)."
+        },
+        {
+            q: "[Day 7] A patient with ARDS is on a ventilator with a high PEEP setting. The specialist hears asymmetric breath sounds and notes high peak airway pressures. Which complication is suspected?",
+            options: [
+                "A. Pulmonary embolism",
+                "B. Tension pneumothorax",
+                "C. ARDS resolution",
+                "D. ET tube obstruction"
+            ],
+            correct: 1,
+            rationale: "High PEEP can over-distend alveoli, causing a pneumothorax."
+        },
+        {
+            q: "[Day 7] A patient with a basilar skull fracture has fluid draining from the nose. The specialist tests the fluid with a dipstick, and it is positive for glucose. What is this fluid?",
+            options: [
+                "A. Nasal mucus",
+                "B. Cerebrospinal fluid (CSF)",
+                "C. Saliva",
+                "D. Blood"
+            ],
+            correct: 1,
+            rationale: "The presence of glucose in nasal drainage confirms a dural tear and CSF leak."
+        },
+        {
+            q: "[Day 7] A patient is admitted with an overdose of tricyclic antidepressants. Which clinical assessment finding is an early sign of TCA toxicity?",
+            options: [
+                "A. Pinpoint pupils",
+                "B. Prolonged QT/QRS interval",
+                "C. Bradycardia",
+                "D. Hypotension"
+            ],
+            correct: 1,
+            rationale: "Prolongation of the QRS duration is an early sign of TCA cardiotoxicity."
+        },
+        {
+            q: "[Day 7] A patient with septic shock is receiving norepinephrine. The nurse notes the patient is very pale with cool extremities. What do these signs indicate?",
+            options: [
+                "A. Normal response to norepinephrine",
+                "B. Excessive vasoconstriction leading to peripheral ischemia",
+                "C. Fluid volume overload",
+                "D. Increased cardiac output"
+            ],
+            correct: 1,
+            rationale: "Norepinephrine causes vasoconstriction; if extreme, it causes peripheral ischemia."
+        },
+        {
+            q: "[Day 7] A patient with a massive pulmonary embolism is hypotensive and in respiratory failure. Which medication should the specialist anticipate if a thrombolytic agent is used?",
+            options: [
+                "A. Alteplase",
+                "B. Heparin",
+                "C. Protamine sulfate",
+                "D. Warfarin"
+            ],
+            correct: 0,
+            rationale: "Thrombolytics such as tPA are used to break down clots in massive, hemodynamically unstable PEs."
+        },
+        {
+            q: "[Day 7] A patient in the ICU develops continuous bubbling in the water-seal chamber of a chest drainage unit. This indicates:",
+            options: [
+                "A. Tidaling",
+                "B. An air leak in the system",
+                "C. Lung re-expansion",
+                "D. Fluid evacuation"
+            ],
+            correct: 1,
+            rationale: "Continuous bubbling in the water-seal chamber indicates an air leak."
+        },
+        {
+            q: "[Day 7] A patient with a DVT is being treated with Heparin drip. What lab value is used to titrate the dose?",
+            options: [
+                "A. Prothrombin Time (PT)",
+                "B. International Normalized Ratio (INR)",
+                "C. Activated Partial Thromboplastin Time (aPTT)",
+                "D. Bleeding time"
+            ],
+            correct: 2,
+            rationale: "aPTT is monitored when a patient is receiving continuous unfractionated heparin."
+        },
+        {
+            q: "[Day 7] A patient on a mechanical ventilator has a sudden drop in SpO2. The specialist finds the trachea is deviated to the left. What do you suspect?",
+            options: [
+                "A. Left tension pneumothorax",
+                "B. Right tension pneumothorax",
+                "C. ET tube dislodgement",
+                "D. Pulmonary embolism"
+            ],
+            correct: 1,
+            rationale: "Tracheal deviation away from the affected side indicates a life-threatening tension pneumothorax."
+        },
+        {
+            q: "[Day 7] A patient is receiving Mannitol for elevated ICP. Which therapeutic effect do you monitor for?",
+            options: [
+                "A. Decreased urine output and low ICP",
+                "B. Increased urine output and decreased ICP",
+                "C. Decreased serum osmolality",
+                "D. Pupil dilation"
+            ],
+            correct: 1,
+            rationale: "Mannitol works as an osmotic diuretic, increasing urine output and pulling water from brain tissue to lower ICP."
+        },
+        {
+            q: "[Day 7] In a patient with autonomic dysreflexia, which action is most important to prevent a hypertensive crisis?",
+            options: [
+                "A. Administer a fluid bolus",
+                "B. Check for urinary retention or bowel impaction",
+                "C. Elevate the head of the bed to 90 degrees",
+                "D. Provide immediate sedation"
+            ],
+            correct: 1,
+            rationale: "Autonomic dysreflexia is a response to visceral distention, so relieving the stimulus is essential."
+        },
+        {
+            q: "[Day 7] A patient with cirrhosis develops massive ascites. Which mechanism best explains this fluid accumulation?",
+            options: [
+                "A. Increased oncotic pressure.",
+                "B. Increased hydrostatic pressure in the portal vein combined with decreased albumin.",
+                "C. Excessive fluid intake.",
+                "D. Increased levels of circulating antidiuretic hormone alone."
+            ],
+            correct: 1,
+            rationale: "Portal hypertension and low albumin reduce intravascular oncotic pressure, pushing fluid out into the peritoneal space."
+        },
+        {
+            q: "[Day 7] A patient with a subarachnoid hemorrhage develops diabetes insipidus. Which laboratory finding confirms this complication?",
+            options: [
+                "A. Urine osmolality greater than 800 mOsm/kg",
+                "B. Dilute urine with low specific gravity",
+                "C. Urine output of 50 mL in 24 hours",
+                "D. Serum sodium of 120 mEq/L"
+            ],
+            correct: 1,
+            rationale: "Diabetes Insipidus is characterized by polyuria and production of dilute urine with a very low specific gravity."
+        },
+        {
+            q: "[Day 7] A nurse specialist assesses a patient with a traumatic brain injury and finds that the pupil on the right side is dilated and fixed. What does this finding indicate?",
+            options: [
+                "A. Central herniation",
+                "B. Uncal herniation.",
+                "C. Normal intracranial pressure",
+                "D. Brain death"
+            ],
+            correct: 1,
+            rationale: "Uncal herniation pushes the uncus against the third cranial nerve, causing ipsilateral pupil dilation."
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let examineeName = "";
+
+    function startQuiz() {
+        const nameInput = document.getElementById('examinee-name').value.trim();
+        if (!nameInput) {
+            alert("Please enter your name to start.");
+            return;
+        }
+        examineeName = nameInput;
+        document.getElementById('name-screen').style.display = 'none';
+        document.getElementById('quiz-container').style.display = 'block';
+        initQuiz();
+    }
+
+    function initQuiz() {
+        const container = document.getElementById('quiz-container');
+        questions.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = `question-card ${index === 0 ? 'active' : ''}`;
+            card.innerHTML = `
+                <h3>Question ${index + 1} of ${questions.length}</h3>
+                <p>${q.q}</p>
+                ${q.options.map((opt, i) => `<div class="option" onclick="selectOption(${index}, ${i}, this)">${opt}</div>`).join('')}
+                <div class="rationale" id="rationale-${index}"><strong>Rationale:</strong> ${q.rationale}</div>
+                <button class="btn-nav" id="next-btn-${index}" onclick="nextQuestion()" style="display:none">Next Question</button>
+            `;
+            container.appendChild(card);
+        });
+        updateProgress();
+    }
+
+    function selectOption(qIndex, oIndex, element) {
+        const card = document.querySelectorAll('.question-card')[qIndex];
+        const options = card.querySelectorAll('.option');
+        
+        if (card.querySelector('.selected')) return;
+
+        element.classList.add('selected');
+        const rationale = card.querySelector('.rationale');
+        rationale.style.display = 'block';
+        
+        if (oIndex === questions[qIndex].correct) {
+            score++;
+            element.style.backgroundColor = "#27ae60";
+            element.style.color = "white";
+        } else {
+            element.style.backgroundColor = "#e74c3c";
+            element.style.color = "white";
+            options[questions[qIndex].correct].style.backgroundColor = "#27ae60";
+            options[questions[qIndex].correct].style.color = "white";
+        }
+
+        document.getElementById(`next-btn-${qIndex}`).style.display = 'block';
+    }
+
+    function nextQuestion() {
+        const cards = document.querySelectorAll('.question-card');
+        cards[currentQuestionIndex].classList.remove('active');
+        currentQuestionIndex++;
+
+        updateProgress();
+
+        if (currentQuestionIndex < questions.length) {
+            cards[currentQuestionIndex].classList.add('active');
+        } else {
+            showResults();
+        }
+    }
+
+    function updateProgress() {
+        const percent = (currentQuestionIndex / questions.length) * 100;
+        document.getElementById('progress-bar').style.width = percent + '%';
+    }
+
+    function showResults() {
+        document.getElementById('quiz-container').style.display = 'none';
+        const results = document.getElementById('results-screen');
+        results.style.display = 'block';
+        
+        document.getElementById('display-name').innerText = examineeName;
+        document.getElementById('score-text').innerText = `You scored ${score} out of ${questions.length} correct.`;
+        
+        const percentage = ((score / questions.length) * 100).toFixed(1);
+        document.getElementById('percentage-text').innerText = `Percentage: ${percentage}%`;
+    }
+</script>
+
+</body>
+</html>
